@@ -1,0 +1,35 @@
+{
+  "id": "play-as-pro",
+  "name": "Play as a Pro",
+  "author": "r1nnit",
+  "version": "1.0.1",
+  "description": "Start a player career as one of the real pros of your club, with his rating, age, country, contract and followers, instead of a new player.",
+  "game": "0.2.0-beta.35",
+  "license": "MIT",
+  "url": "https://github.com/r1nnit/Play-as-a-Pro-RLCH-ADDON",
+  "main": "main.js",
+  "ui": [
+    "ui.js"
+  ],
+  "default": false,
+  "requires": [],
+  "conflicts": [],
+  "group": null,
+  "order": 100,
+  "menu": false,
+  "careers": [
+    "player"
+  ],
+  "lang": {
+    "fr": {
+      "Play as a Pro": "Jouer en tant que pro",
+      "Start a player career as one of the real pros of your club, with his rating, age, country, contract and followers, instead of a new player.": "Commence une carriere de joueur dans la peau d'un vrai pro de ton club, avec sa note, son age, son pays, son contrat et ses followers, au lieu d'un nouveau joueur.",
+      "Play as": "Jouer en tant que",
+      "A new player": "Un nouveau joueur",
+      "Make your own": "Cree le tien",
+      "Pro of {club}": "Pro de {club}",
+      "You start as {name}: his rating, age, country, contract, followers and stats. {club} keep their other players.": "Tu commences en tant que {name} : sa note, son age, son pays, son contrat, ses followers et ses stats. {club} garde ses autres joueurs.",
+      "Or start as one of the pros of {club}, instead of a new player.": "Ou commence en tant qu'un des pros de {club}, au lieu d'un nouveau joueur."
+    }
+  }
+}
