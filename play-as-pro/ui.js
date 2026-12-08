@@ -14,6 +14,39 @@
     return pick;
   }
 
+  // Beta 37 asks for your name, country, pronouns and age before a career starts, and Play as a Pro hides the name,
+  // country and age (they are the pro's). So when a pro is picked, those are filled in from him: his name, his
+  // country (or "a country from your region" when it is not in the list) and his age. Picking "A new player" again
+  // puts back what was there. The pronouns stay yours to choose. Older game versions have none of these: skipped.
+  var saved = null;
+  function has(name) { try { return typeof eval(name) !== "undefined"; } catch (e) { return false; } }
+  function fillFromPro(c) {
+    var now = current();
+    var p = now && c ? (c.players || []).filter(function (x) { return x && x.name === now; })[0] : null;
+    if (!p) { restore(); return; }
+    try {
+      if (!saved) saved = { name: has("preName") ? preName : null, nation: has("preNation") ? preNation : null,
+        nationSet: has("preNationSet") ? preNationSet : null, age: has("preAge") ? preAge : null };
+      if (has("preName")) preName = String(p.name);
+      if (has("preNationSet") && has("preNation")) {
+        var list = typeof preNationsList === "function" ? preNationsList() : [];
+        preNation = p.nation && list.indexOf(p.nation) >= 0 ? p.nation : "";
+        preNationSet = true;
+      }
+      if (has("preAge") && p.age != null) preAge = typeof preAgeFrom === "function" ? preAgeFrom(p.age) : Number(p.age);
+    } catch (e) { console.error("[play-as-pro] fill", e); }
+  }
+  function restore() {
+    if (!saved) return;
+    try {
+      if (saved.name != null && has("preName")) preName = saved.name;
+      if (saved.nation != null && has("preNation")) preNation = saved.nation;
+      if (saved.nationSet != null && has("preNationSet")) preNationSet = saved.nationSet;
+      if (has("preAge")) preAge = saved.age;
+    } catch (e) { console.error("[play-as-pro] restore", e); }
+    saved = null;
+  }
+
   function rowHtml(c) {
     var now = current();
     var pros = (c.players || []).filter(function (p) { return p && p.name; });
@@ -36,6 +69,7 @@
   css.textContent =
     ".pre-start-screen.pap-on label.pre-field:has(#pre-player)," +
     ".pre-start-screen.pap-on label.pre-field:has(#pre-nation)," +
+    ".pre-start-screen.pap-on label.pre-field:has(#pre-age)," +
     ".pre-start-screen.pap-on .pre-field:has(#pre-rating){display:none}" +
     ".pap-field .pre-series{flex-wrap:wrap}";
   document.head.appendChild(css);
@@ -43,14 +77,19 @@
   try {
     var origStart = preStartHtml;
     preStartHtml = function () {
+      try { var c0 = club(); if (playerMode() && c0) fillFromPro(c0); } catch (e) { /* draw as it is */ }
       var html = origStart.apply(this, arguments);
       try {
         var c = club();
         if (!playerMode() || !c || !(c.players || []).length) return html;
-        var form = '<div class="pre-form">';
-        var at = html.indexOf(form);
-        if (at < 0) return html;
-        html = html.slice(0, at + form.length) + rowHtml(c) + html.slice(at + form.length);
+        // The form: <div class="pre-form"> (beta 36) or <div class="pre-form pre-form-two"> with two columns
+        // (beta 37), where the row goes at the top of the first column.
+        var m = /<div class="pre-form(?: [^"]*)?">/.exec(html);
+        if (!m) return html;
+        var at = m.index + m[0].length;
+        var col = '<div class="pre-col">';
+        if (html.substr(at, col.length) === col) at += col.length;
+        html = html.slice(0, at) + rowHtml(c) + html.slice(at);
         if (current()) html = html.replace('<div class="pre pre-start-screen">', '<div class="pre pre-start-screen pap-on">');
       } catch (e) { console.error("[play-as-pro]", e); }
       return html;
@@ -121,6 +160,7 @@
       var c = club();
       pick = el.dataset.name || null;
       pickClub = c ? c.name : null;
+      if (pick) fillFromPro(c); else restore();
       render();
       return;
     }

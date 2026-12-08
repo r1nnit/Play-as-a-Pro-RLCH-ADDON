@@ -2,7 +2,7 @@
   "id": "play-as-pro",
   "name": "Play as a Pro",
   "author": "r1nnit",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Start a player career as one of the real pros of your club, with his rating, age, country, contract and followers, instead of a new player.",
   "game": "0.2.0-beta.35",
   "license": "MIT",

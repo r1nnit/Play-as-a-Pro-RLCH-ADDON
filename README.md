@@ -1,6 +1,6 @@
 # Play as a Pro — an RLC Hub Addon Manager addon
 
-By **r1nnit** · for RL Career Hub 0.2.0-beta.35 · player careers · MIT license
+By **r1nnit** · for RL Career Hub 0.2.0-beta.35 to beta.37 · player careers · MIT license
 
 Start a player career as one of the real pros of your club, instead of a made-up player.
 
@@ -11,6 +11,19 @@ Start a player career as one of the real pros of your club, instead of a made-up
 - The pro's **photo becomes your profile picture** once, so Socials, the drill overlay and the rest show him.
   Change or remove it later and your choice stays.
 - Name, @handle and squad cards in the hub all follow the pro.
+
+## Update from an older version
+
+1. Close RLC Hub Addon Manager.
+2. In `Documents\RLC Hub Addon Manager\addons`, delete the old `play-as-pro` folder.
+3. Put the new `play-as-pro` folder from the release zip in its place.
+4. Start RLC Hub Addon Manager again. Your saves are not touched and the addon stays turned on where it already was.
+
+## Changes
+
+- **1.1.0**: works with RL Career Hub beta.37's new two-column new-career screen (the **Play as** row was missing there),
+  and fills in the name, country and age that beta.37 now asks for from the pro you pick. Still works on beta.36.
+- **1.0.1**: first public release.
 
 ## Good to know
 
