@@ -1,6 +1,6 @@
 # Play as a Pro — an RLC Hub Addon Manager addon
 
-By **r1nnit** · for RL Career Hub 0.2.0-beta.35 to beta.37 · player careers · MIT license
+By **r1nnit** · for RL Career Hub 0.2.0-beta.38 (also works on beta.35 to beta.37) · player careers · MIT license
 
 Start a player career as one of the real pros of your club, instead of a made-up player.
 

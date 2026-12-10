@@ -1,6 +1,6 @@
 Play as a Pro - addon for RLC Hub Addon Manager
 ===============================================
-Author: r1nnit   Version: 1.1.0   Game: RL Career Hub 0.2.0-beta.35 to beta.37   Career: player career
+Author: r1nnit   Version: 1.1.0   Game: RL Career Hub 0.2.0-beta.38 (also works on beta.35 to beta.37)   Career: player career
 
 - Start a player career as one of the real pros of your club, instead of a new player made up for you.
 - On the new-career screen (player career), pick your club, then choose who you play as in the "Play as" row:

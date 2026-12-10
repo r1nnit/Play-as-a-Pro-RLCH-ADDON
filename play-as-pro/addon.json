@@ -4,7 +4,7 @@
   "author": "r1nnit",
   "version": "1.1.0",
   "description": "Start a player career as one of the real pros of your club, with his rating, age, country, contract and followers, instead of a new player.",
-  "game": "0.2.0-beta.35",
+  "game": "0.2.0-beta.38",
   "license": "MIT",
   "url": "https://github.com/r1nnit/Play-as-a-Pro-RLCH-ADDON",
   "main": "main.js",
